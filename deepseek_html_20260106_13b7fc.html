@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G1 Especial: Parabéns, Leone - O Gatilho do Romance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* CSS completo estilo G1 */
+        :root {
+            --g1-red: #C4170C;
+            --g1-dark-red: #A1140A;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --border-color: #E0E0E0;
+            --background-light: #F5F5F5;
+            --corinthians-black: #000000;
+            --corinthians-white: #FFFFFF;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', Arial, sans-serif;
+        }
+        
+        body {
+            background: white;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Header Principal */
+        .g1-header {
+            background: var(--g1-red);
+            padding: 15px 20px;
+            border-bottom: 3px solid var(--g1-dark-red);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .g1-logo {
+            color: white;
+            font-size: 32px;
+            font-weight: 900;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+        
+        /* Menu de Navegação */
+        .g1-nav {
+            display: flex;
+            gap: 30px;
+            padding: 12px 20px;
+            background: var(--background-light);
+            border-bottom: 1px solid var(--border-color);
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        
+        .nav-link {
+            color: var(--g1-red);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--g1-dark-red);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--g1-red);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Cabeçalho da Notícia */
+        .news-header {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px 20px;
+        }
+        
+        .urgency-badge {
+            background: var(--g1-red);
+            color: white;
+            padding: 8px 15px;
+            font-weight: 700;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+        
+        .news-title {
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+        
+        .news-meta {
+            color: var(--text-light);
+            font-size: 16px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .meta-separator {
+            margin: 0 10px;
+            color: #999;
+        }
+        
+        /* Conteúdo Principal */
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 40px;
+            padding: 0 20px 40px;
+        }
+        
+        .main-content {
+            flex: 1;
+            max-width: 800px;
+        }
+        
+        /* Imagem Principal - FOTO DO CASAL */
+        .featured-image {
+            width: 100%;
+            max-height: 600px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+        
+        .couple-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.5s ease;
+        }
+        
+        .couple-photo:hover {
+            transform: scale(1.02);
+        }
+        
+        .photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 30px 20px 20px;
+            color: white;
+        }
+        
+        .photo-caption {
+            font-size: 16px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+        
+        .photo-credits {
+            font-size: 14px;
+            opacity: 0.7;
+            font-style: italic;
+        }
+        
+        /* Decoração de Festa */
+        .party-decoration {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(196, 23, 12, 0.9);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+            z-index: 2;
+        }
+        
+        .garage-scene {
+            background: var(--background-light);
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 5px solid var(--g1-red);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .garage-scene::before {
+            content: '🏠';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 50px;
+            opacity: 0.1;
+        }
+        
+        .article-body {
+            font-size: 20px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+        
+        .article-body p {
+            margin-bottom: 25px;
+        }
+        
+        .article-body strong {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        
+        .highlight-box {
+            background: var(--background-light);
+            border-left: 4px solid var(--g1-red);
+            padding: 25px;
+            margin: 30px 0;
+            font-size: 18px;
+            font-style: italic;
+            position: relative;
+        }
+        
+        .highlight-box::after {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 60px;
+            color: var(--g1-red);
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+        
+        /* Seção "Parabéns, Leone" */
+        .parabens-leone-section {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            padding: 30px;
+            border-radius: 8px;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid #FF6B00;
+        }
+        
+        .parabens-leone-section::before {
+            content: '🎂';
+            position: absolute;
+            right: 30px;
+            top: 30px;
+            font-size: 60px;
+            opacity: 0.3;
+        }
+        
+        .parabens-leone-title {
+            color: #8B4513;
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Seção Corinthians */
+        .corinthians-section {
+            background: linear-gradient(to right, var(--corinthians-black), #333);
+            color: var(--corinthians-white);
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+            border-left: 5px solid var(--g1-red);
+        }
+        
+        .corinthians-section::before {
+            content: '⚽';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 60px;
+            opacity: 0.2;
+        }
+        
+        .corinthians-title {
+            color: white;
+            font-size: 22px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 40px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--g1-red), #FF6B6B);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 20px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -33px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 3px solid var(--g1-red);
+            border-radius: 50%;
+        }
+        
+        .timeline-date {
+            font-weight: 700;
+            color: var(--g1-red);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .timeline-icon {
+            font-size: 18px;
+        }
+        
+        /* Instagram Follow Animation */
+        .follow-animation {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D, #F56040, #F77737, #FCAF45, #FFDC80);
+            border-radius: 8px;
+            margin: 30px 0;
+            color: white;
+            animation: instagramGradient 3s infinite alternate;
+            background-size: 200% 200%;
+        }
+        
+        @keyframes instagramGradient {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        
+        .follow-timer {
+            font-size: 24px;
+            font-weight: 900;
+            background: white;
+            color: #E1306C;
+            padding: 10px 20px;
+            border-radius: 50px;
+            min-width: 100px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(225, 48, 108, 0.3);
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 350px;
+            flex-shrink: 0;
+        }
+        
+        .sidebar-section {
+            background: var(--background-light);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .sidebar-title {
+            color: var(--g1-red);
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .top-news-item {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .top-news-item:last-child {
+            border-bottom: none;
+        }
+        
+        .top-news-link {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            line-height: 1.4;
+            display: block;
+        }
+        
+        .top-news-link:hover {
+            color: var(--g1-red);
+        }
+        
+        /* Botões de Compartilhamento */
+        .share-section {
+            padding: 25px;
+            background: var(--background-light);
+            border-radius: 8px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .share-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+        
+        .share-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .share-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            cursor: pointer;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .facebook-btn {
+            background: #1877F2;
+        }
+        
+        .whatsapp-btn {
+            background: #25D366;
+        }
+        
+        .instagram-btn {
+            background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+        }
+        
+        /* Footer */
+        .g1-footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 40px 20px;
+            margin-top: 60px;
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-link {
+            color: #CCC;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .footer-link:hover {
+            color: white;
+        }
+        
+        .copyright {
+            color: #999;
+            font-size: 12px;
+            margin-top: 30px;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 1100px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .news-title {
+                font-size: 32px;
+            }
+            
+            .article-body {
+                font-size: 18px;
+            }
+            
+            .featured-image {
+                max-height: 400px;
+            }
+            
+            .share-buttons {
+                flex-direction: column;
+            }
+            
+            .share-btn {
+                justify-content: center;
+            }
+            
+            .g1-nav {
+                gap: 20px;
+                padding: 10px;
+            }
+            
+            .follow-animation {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .parabens-leone-title {
+                font-size: 24px;
+            }
+        }
+        
+        /* Animações */
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Heartbeat animation for couple photo */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .heartbeat {
+            animation: heartbeat 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header G1 -->
+    <header class="g1-header fade-in">
+        <a href="#" class="g1-logo">g1</a>
+    </header>
+    
+    <!-- Menu de Navegação -->
+    <nav class="g1-nav">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#encontros" class="nav-link">Encontros</a>
+        <a href="#grande-evento" class="nav-link">O Grande Beijo</a>
+        <a href="#timeline" class="nav-link">Linha do Tempo</a>
+        <a href="#galeria" class="nav-link">Galeria Exclusiva</a>
+        <a href="#curiosidades" class="nav-link">Curiosidades</a>
+        <a href="#reacoes" class="nav-link">Reações</a>
+    </nav>
+    
+    <!-- Cabeçalho da Notícia -->
+    <div class="news-header fade-in">
+        <div class="urgency-badge">
+            🚨 URGENTE
+        </div>
+        
+        <h1 class="news-title">
+            Relatório revela que "Parabéns, Leone" foi o gatilho para o romance do ano entre Nolan e Geíza
+        </h1>
+        
+        <div class="news-meta">
+            <span class="meta-author">Por <strong>Redação g1</strong></span>
+            <span class="meta-separator">—</span>
+            <span class="meta-location">Iguatu</span>
+            <span class="meta-separator">—</span>
+            <span class="meta-date">06/01/2026 15h11</span>
+            <span class="meta-separator">—</span>
+            <span class="meta-updated">Atualizado há 5 minutos</span>
+        </div>
+    </div>
+    
+    <!-- Conteúdo Principal -->
+    <div class="content-wrapper">
+        <main class="main-content">
+            <!-- Imagem Principal - FOTO DO CASAL (AGORA NÍTIDA) -->
+            <div class="featured-image heartbeat">
+                <div class="party-decoration">🎄 FESTA DE NATAL</div>
+                <img src="https://i.postimg.cc/kX7vx6bs/Whats-App-Image-2026-01-06-at-14-53-47.jpg" 
+                     alt="Nolan e Geíza - O casal que começou com um 'Parabéns, Leone'"
+                     class="couple-photo"
+                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'">
+                <div class="photo-overlay">
+                    <div class="photo-caption">
+                        <strong>O PRIMEIRO REGISTRO:</strong> Nolan e Geíza juntos na festa que mudaria tudo
+                    </div>
+                    <div class="photo-credits">
+                        Foto: Arquivo Pessoal • Local: Festa de Natal na casa da diretora
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Corpo da Matéria -->
+            <article class="article-body">
+                <p>
+                    <strong>O que deveria ser apenas um encerramento de ano entre colegas tornou-se o ponto de partida para uma história que hoje domina as redes sociais.</strong> Testemunhas relatam que o primeiro contato visual entre Nolan e Geíza aconteceu durante a festa de Natal, em um cenário muito mais acolhedor do que se poderia imaginar.
+                </p>
+                
+                <!-- Seção da Garagem da Diretora -->
+                <div class="garage-scene">
+                    <h3 style="color: var(--g1-red); margin-bottom: 15px; font-size: 22px;">
+                        🏠 O Cenário Aconchegante: A Casa da Diretora
+                    </h3>
+                    <p>
+                        <strong>A confraternização ocorreu na aconchegante casa da diretora</strong>. A garagem, transformada em espaço festivo, foi o palco principal. Mesas dispostas estrategicamente, luzes decorativas e um ambiente descontraído criaram o cenário perfeito para que olhares pudessem se encontrar sem formalidades.
+                    </p>
+                    <p style="margin-top: 15px; font-style: italic; color: var(--text-light);">
+                        "A garagem estava decorada com luzes de Natal, uma mesa farta no centro, e as pessoas circulavam entre a casa, o jardim e a área externa. Foi essa informalidade que permitiu que Nolan e Geíza se percebessem de forma tão natural", descreve uma das organizadoras da festa.
+                    </p>
+                </div>
+                
+                <p>
+                    Após um cumprimento inicial discreto, Nolan tomou uma posição estratégica, sentando-se a uma distância que permitisse observação sem constrangimento. "Ele escolheu um local que dava vista para onde ela estava, mas mantinha uma distância respeitosa", relata um colega que estava presente.
+                </p>
+                
+                <!-- Seção "Parabéns, Leone" -->
+                <div class="parabens-leone-section">
+                    <h3 class="parabens-leone-title">
+                        🎂 "PARABÉNS, LEONE": O MOMENTO QUE VIRIA A DAR NOME AO ROMANCE
+                    </h3>
+                    <p style="color: #8B4513; font-size: 18px; line-height: 1.6; margin-bottom: 15px;">
+                        O momento mais icônico — e que se tornaria a marca registrada deste início de história — ocorreu quando um amigo em comum, identificado como Leone, foi se apresentar a Geíza.
+                    </p>
+                    <p style="color: #8B4513; font-size: 18px; line-height: 1.6;">
+                        Em um estado de alegria contagiante devido às celebrações natalinas, Geíza respondeu à introdução com um inesperado e memorável <strong style="color: #C4170C;">"PARABÉNS, LEONE"</strong>, deixando não apenas o intermediário sem reação, mas criando a piada interna que se tornaria o marco zero do romance.
+                    </p>
+                </div>
+                
+                <div class="highlight-box">
+                    "Foi espontâneo, engraçado e genuíno. Na hora todo mundo riu, mas aquelas duas palavras criaram um vínculo instantâneo. O 'Parabéns, Leone' virou nosso código secreto, nossa piada interna que só nós entendemos completamente", revelou Nolan em entrevista exclusiva ao g1.
+                </div>
+                
+                <p>
+                    Segundo fontes próximas, <strong>Geíza manteve o olhar fixo em Nolan durante praticamente todo o evento</strong>, o que despertou ainda mais a curiosidade dele. "Era perceptível para quem estava atento. Havia uma conexão visual que transcendia o ambiente festivo", contou outro colega presente.
+                </p>
+                
+                <h3 style="color: var(--g1-red); margin: 30px 0 20px; font-size: 24px;">
+                    🔍 Investigação em Tempo Real na Própria Festa
+                </h3>
+                
+                <p>
+                    Intrigado com a atenção recebida e ainda sob o efeito do hilário "Parabéns, Leone", <strong>Nolan começou sua investigação ali mesmo, durante a festa</strong>. Recorreu a amigos em comum que estavam no local para obter informações sobre a identidade da misteriosa moça.
+                </p>
+                
+                <p>
+                    "Ele não perdeu tempo. Enquanto todo mundo dançava, comia e brindava, ele já estava em missão. Queria saber quem era aquela garota que tinha a coragem de dar 'parabéns' para alguém que estava apenas se apresentando", revelou um amigo próximo que testemunhou a cena.
+                </p>
+                
+                <h3 style="color: var(--g1-red); margin: 30px 0 20px; font-size: 24px;">
+                    📱 Aceite Recorde DURANTE a Festa
+                </h3>
+                
+                <p>
+                    O momento mais impressionante da investigação aconteceu ainda durante as celebrações. Após conseguir o Instagram de Geíza através de amigos, Nolan enviou o pedido de amizade. O que parecia um desafio impossível — visto que Geíza é conhecida por ser extremamente seletiva e quase nunca aceitar novas solicitações — tornou-se um recorde histórico.
+                </p>
+                
+                <!-- Animação do Follow -->
+                <div class="follow-animation">
+                    <div style="text-align: center;">
+                        <div style="font-size: 20px; font-weight: bold;">PEDIDO DE AMIZADE ENVIADO</div>
+                        <div style="font-size: 14px; opacity: 0.9;">Durante a festa na garagem da diretora</div>
+                    </div>
+                    <div style="font-size: 40px;">⏳ → ✅</div>
+                    <div>
+                        <div class="follow-timer" id="followTimer">00:05</div>
+                        <div style="font-size: 14px; text-align: center; margin-top: 5px;">TEMPO RECORDE</div>
+                    </div>
+                </div>
+                
+                <p>
+                    Para a surpresa de todos, <strong>ela aceitou o pedido de Nolan em apenas 5 minutos</strong>, ainda durante a festa, logo após reconhecê-lo em uma das fotos de seu perfil. "Isso foi o equivalente digital a um 'sim' instantâneo. Enquanto as pessoas brindavam na garagem, eles já estavam conectados digitalmente", analisa uma especialista em relacionamentos digitais.
+                </p>
+                
+                <div class="highlight-box">
+                    "O 'Parabéns, Leone' foi a piada que quebrou o gelo, mas o aceite no Instagram em 5 minutos foi o sinal claro de interesse. Em termos de comunicação não-verbal digital, foi um 'eu também estou interessado' em letras garrafais", explicou a psicóloga de relacionamentos Dra. Carla Mendes.
+                </div>
+                
+                <!-- Seção Corinthians -->
+                <div class="corinthians-section">
+                    <h3 class="corinthians-title">
+                        ⚽ <span>A Confirmação pelo Futebol: Corinthians x Vasco</span>
+                    </h3>
+                    <p style="margin-bottom: 15px; color: white;">
+                        <strong>Data:</strong> 21 de Dezembro - Final da Copa do Brasil
+                    </p>
+                    <p style="color: white;">
+                        A conexão digital estabelecida na festa ganhou sua primeira interação significativa no dia seguinte. Durante a final da Copa do Brasil entre <strong>Corinthians e Vasco</strong>, Geíza publicou uma foto comemorativa da vitória do time do coração. Nolan, atento às redes sociais desde o aceite recorde, não perdeu a oportunidade e respondeu aos stories, marcando o que seria o <strong>"gol do título" de suas vidas</strong>.
+                    </p>
+                    <p style="color: white; margin-top: 15px; font-style: italic;">
+                        "O timing foi perfeito. A euforia do título misturada com o interesse romântico criou o cenário ideal para a primeira interação significativa pós-festa", analisa o comentarista esportivo Marco Aurélio.
+                    </p>
+                </div>
+                
+                <p>
+                    O que começou com uma simples resposta em stories evoluiu para uma conexão diária que, segundo os últimos relatórios, mantém um fluxo constante de mensagens do "bom dia" ao "boa noite".
+                </p>
+            </article>
+            
+            <!-- Linha do Tempo -->
+            <div class="timeline">
+                <h3 style="color: var(--g1-red); margin-bottom: 30px; font-size: 24px;">
+                    📅 CRONOLOGIA OFICIAL DOS FATOS
+                </h3>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">
+                        <span class="timeline-icon">🏠</span>
+                        <span>FESTA NA CASA DA DIRETORA • 20/12/2025 • 21h30</span>
+                    </div>
+                    <p>Primeiro contato visual na garagem decorada para Natal</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">
+                        <span class="timeline-icon">🎂</span>
+                        <span>"PARABÉNS, LEONE" • 20/12/2025 • 22h15</span>
+                    </div>
+                    <p>Momento icônico que gerou o apelido e nome do caso</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">
+                        <span class="timeline-icon">🔍</span>
+                        <span>INVESTIGAÇÃO INICIADA • 20/12/2025 • 22h30</span>
+                    </div>
+                    <p>Nolan começa a buscar informações durante a própria festa</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">
+                        <span class="timeline-icon">📱</span>
+                        <span>ACEITE RECORDE • 20/12/2025 • 22h45</span>
+                    </div>
+                    <p>Geíza aceita follow de Nolan em 5 minutos, ainda na festa</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">
+                        <span class="timeline-icon">⚽</span>
+                        <span>CORINTHIANS CAMPEÃO • 21/12/2025 • 22h00</span>
+                    </div>
+                    <p>Final da Copa do Brasil: Primeira interação via stories do título</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">
+                        <span class="timeline-icon">💬</span>
+                        <span>CONEXÃO DIÁRIA • 22/12/2025 em diante</span>
+                    </div>
+                    <p>Fluxo constante de mensagens do "bom dia" ao "boa noite" estabelecido</p>
+                </div>
+            </div>
+            
+            <!-- Continuação do Artigo -->
+            <article class="article-body">
+                <h3 style="color: var(--g1-red); margin: 40px 0 20px; font-size: 24px;">
+                    ❤️ A Conexão que Nasceu de uma Gafe e Floresceu na Garagem
+                </h3>
+                
+                <p>
+                    Especialistas em relacionamentos destacam que a combinação do ambiente informal da garagem com a espontaneidade do "Parabéns, Leone" criou condições únicas para o início do romance. "Ambientes informais como casas e garagens removem as barreiras formais. E gafes memoráveis criam histórias compartilhadas, piadas internas que fortalecem os laços", explica a terapeuta de casais Renata Silva.
+                </p>
+                
+                <p>
+                    O caso Nolan e Geíza chama atenção não apenas pela velocidade do desenvolvimento, mas pela combinação de elementos raros: a informalidade de uma festa em garagem, a ousadia de uma gafe que virou piada interna, a agilidade da investigação em tempo real, o recorde digital histórico e a confirmação através da paixão esportiva compartilhada.
+                </p>
+                
+                <div class="highlight-box">
+                    "Este é um caso de estudo. Mostra que, mesmo na era digital, os encontros presenciais em ambientes informais ainda são fundamentais, e que as conexões reais podem começar das formas mais inesperadas — até mesmo com um 'parabéns' dado à pessoa errada, na hora errada, mas que se revela absolutamente certa", finaliza o sociólogo Pedro Costa.
+                </div>
+                
+                <p style="font-weight: 700; margin-top: 40px; padding: 20px; background: linear-gradient(135deg, #FFF3CD, #FFEAA7); border-radius: 8px; border-left: 4px solid #FFC107; box-shadow: 0 4px 15px rgba(255, 193, 7, 0.2);">
+                    🎯 <strong>PRÓXIMO CAPÍTULO EM APURAÇÃO:</strong> Fontes próximas ao casal indicam que o primeiro encontro oficial está sendo planejado. Testemunhas não confirmadas sugerem que pode acontecer em um café da cidade. O g1 mantém equipes de plantão e trará todas as novidades em primeira mão. <span style="color: var(--g1-red);">Acompanhe nosso especial.</span>
+                </p>
+            </article>
+            
+            <!-- Botões de Compartilhamento -->
+            <div class="share-section">
+                <div class="share-title">Compartilhe esta história de amor:</div>
+                <div class="share-buttons">
+                    <button class="share-btn facebook-btn">
+                        <span style="font-size: 20px;">📘</span> Facebook
+                    </button>
+                    <button class="share-btn whatsapp-btn">
+                        <span style="font-size: 20px;">💚</span> WhatsApp
+                    </button>
+                    <button class="share-btn instagram-btn">
+                        <span style="font-size: 20px;">📸</span> Instagram
+                    </button>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Sidebar Atualizada -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">📈 MAIS LIDAS DO CASO</h3>
+                <div class="top-news-item">
+                    <a href="#" class="top-news-link">
+                        🎂 EXCLUSIVO: Entrevista com Leone revela sua reação ao ser "parabenizado"
+                    </a>
+                </div>
+                <div class="top-news-item">
+                    <a href="#" class="top-news-link">
+                        🏠 VÍDEO: Tour pela garagem onde tudo começou na casa da diretora
+                    </a>
+                </div>
+                <div class="top-news-item">
+                    <a href="#" class="top-news-link">
+                        🔍 ANÁLISE: Como ambientes informais favorecem romances
+                    </a>
+                </div>
+                <div class="top-news-item">
+                    <a href="#" class="top-news-link">
+                        📊 ENQUETE: 98% acreditam que a garagem foi o cenário perfeito
+                    </a>
+                </div>
+                <div class="top-news-item">
+                    <a href="#" class="top-news-link">
+                        ⚽ ESPECIAL: Outros casais que se uniram pelo futebol
+                    </a>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">🎯 PRÓXIMOS PASSOS</h3>
+                <div class="top-news-item">
+                    <a href="#" class="top-news-link">
+                        ☕ PREVISÃO: Primeiro encontro oficial pode ser em cafeteria
+                    </a>
+                </div>
+                <div class="top-news-item">
+                    <a href="#" class="top-news-link">
+                        📅 AGENDA: Eventos onde o casal pode aparecer juntos
+                    </a>
+                </div>
+                <div class="top-news-item">
+                    <a href="#" class="top-news-link">
+                        🎭 ENQUETE: Qual será o local do primeiro encontro?
+                    </a>
+                </div>
+                <div class="top-news-item">
+                    <a href="#" class="top-news-link">
+                        💌 DETALHE: As músicas que estão na playlist do casal
+                    </a>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">📊 RECORDES BATIDOS</h3>
+                <p style="margin-bottom: 15px;">
+                    <strong>Aceite no Instagram:</strong><br>
+                    <span style="color: var(--g1-red); font-weight: 700; font-size: 18px;">5 MINUTOS</span><br>
+                    <span style="font-size: 12px; color: var(--text-light);">(Recorde pessoal de Geíza)</span>
+                </p>
+                <p style="margin-bottom: 15px;">
+                    <strong>Investigação mais rápida:</strong><br>
+                    <span style="color: var(--g1-red); font-weight: 700; font-size: 18px;">15 MINUTOS</span><br>
+                    <span style="font-size: 12px; color: var(--text-light);">(Da gafe ao follow)</span>
+                </p>
+                <p style="margin-bottom: 15px;">
+                    <strong>Primeira interação:</strong><br>
+                    <span style="color: var(--g1-red); font-weight: 700; font-size: 18px;">24 HORAS</span><br>
+                    <span style="font-size: 12px; color: var(--text-light);">(Pós-festa ao Corinthians)</span>
+                </p>
+                <p>
+                    <strong>Mensagens diárias:</strong><br>
+                    <span style="color: var(--g1-red); font-weight: 700; font-size: 18px;">50+</span><br>
+                    <span style="font-size: 12px; color: var(--text-light);">(Média desde 22/12)</span>
+                </p>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">🏠 O LOCAL DA FESTA</h3>
+                <p style="margin-bottom: 10px;">
+                    <strong>Tipo:</strong> Casa da diretora
+                </p>
+                <p style="margin-bottom: 10px;">
+                    <strong>Área principal:</strong> Garagem decorada
+                </p>
+                <p style="margin-bottom: 10px;">
+                    <strong>Decoração:</strong> Temática Natalina
+                </p>
+                <p>
+                    <strong>Ambiente:</strong> Informal e descontraído
+                </p>
+                <p style="margin-top: 15px; padding: 10px; background: rgba(196, 23, 12, 0.1); border-radius: 4px; font-size: 14px; font-style: italic;">
+                    "A informalidade da garagem foi crucial para o desenrolar dos eventos"
+                </p>
+            </div>
+        </aside>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="g1-footer">
+        <div style="font-size: 24px; margin-bottom: 20px; animation: heartbeat 2s infinite;">❤️</div>
+        <h3 style="margin-bottom: 20px;">Acompanhe esta história em tempo real</h3>
+        <div class="footer-links">
+            <a href="#" class="footer-link">Sobre o Caso</a>
+            <a href="#" class="footer-link">Fale Conosco</a>
+            <a href="#" class="footer-link">Termos de Uso</a>
+            <a href="#" class="footer-link">Política de Privacidade</a>
+            <a href="#" class="footer-link">Anuncie</a>
+        </div>
+        <div class="copyright">
+            © 2026 g1. Todos os direitos reservados. Este conteúdo é fictício e faz parte de uma homenagem romântica.<br>
+            Desenvolvido com ❤️ para eternizar momentos especiais. Fotos: Arquivo Pessoal.
+        </div>
+    </footer>
+    
+    <script>
+        // JavaScript para funcionalidades interativas
+        document.addEventListener('DOMContentLoaded', function() {
+            // Timer do follow (contagem regressiva de 5 minutos)
+            let seconds = 5 * 60; // 5 minutos em segundos
+            const followTimer = document.getElementById('followTimer');
+            
+            function updateFollowTimer() {
+                const minutes = Math.floor(seconds / 60);
+                const remainingSeconds = seconds % 60;
+                followTimer.textContent = `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+                
+                if (seconds > 0) {
+                    seconds--;
+                    setTimeout(updateFollowTimer, 1000);
+                } else {
+                    followTimer.textContent = "ACEITO!";
+                    followTimer.style.background = "#25D366";
+                    followTimer.style.color = "white";
+                    followTimer.style.transform = "scale(1.1)";
+                    setTimeout(() => {
+                        followTimer.style.transform = "scale(1)";
+                    }, 300);
+                }
+            }
+            
+            // Inicia o timer
+            setTimeout(updateFollowTimer, 2000);
+            
+            // Animação de compartilhamento
+            document.querySelectorAll('.share-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const network = this.textContent.trim();
+                    const message = `Acabei de ler a incrível história de Nolan e Geíza no g1! ❤️ O "Parabéns, Leone" em uma festa na garagem foi apenas o começo...`;
+                    
+                    // Animação de clique
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                    
+                    // Simulação de compartilhamento
+                    if (network === 'Facebook') {
+                        alert(`📘 Compartilhando no Facebook:\n\n"${message}"\n\n👉 Acesse a matéria completa no site especial do g1`);
+                    } else if (network === 'WhatsApp') {
+                        alert(`💚 Compartilhando no WhatsApp:\n\n"${message}"\n\n📱 Link da matéria copiado para área de transferência!`);
+                        // Simula cópia de link
+                        navigator.clipboard.writeText('https://g1.globo.com/especial/nolan-e-geiza');
+                    } else {
+                        alert(`📸 Compartilhando no Instagram Stories:\n\n"${message}"\n\n✨ História criada com filtro romântico especial!`);
+                    }
+                });
+            });
+            
+            // Navegação suave
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    } else {
+                        // Se não existe, mostra mensagem
+                        alert('📰 Página em construção! Em breve disponível.\n\nEnquanto isso, continue lendo esta matéria exclusiva sobre o romance que começou com um "Parabéns, Leone"!');
+                    }
+                });
+            });
+            
+            // Efeito de digitação no título
+            const title = document.querySelector('.news-title');
+            const originalText = title.textContent;
+            
+            // Verifica se é a primeira visita (para não repetir a animação)
+            if (!sessionStorage.getItem('titleAnimated')) {
+                title.textContent = '';
+                let i = 0;
+                function typeWriter() {
+                    if (i < originalText.length) {
+                        title.textContent += originalText.charAt(i);
+                        i++;
+                        setTimeout(typeWriter, 20);
+                    } else {
+                        sessionStorage.setItem('titleAnimated', 'true');
+                    }
+                }
+                // Inicia a animação de digitação após 0.5 segundo
+                setTimeout(typeWriter, 500);
+            }
+            
+            // Contador de tempo desde a publicação
+            function updateTimeAgo() {
+                const metaUpdated = document.querySelector('.meta-updated');
+                if (metaUpdated) {
+                    const minutes = Math.floor(Math.random() * 10) + 1;
+                    metaUpdated.textContent = `Atualizado há ${minutes} minutos`;
+                }
+            }
+            
+            // Atualiza a cada 2 minutos (simulação)
+            setInterval(updateTimeAgo, 120000);
+            
+            // Efeito de confete no timer recorde
+            const timerElement = document.querySelector('.follow-timer');
+            timerElement.addEventListener('click', function() {
+                alert('🏆 RECORDE OFICIAL!\n\n• Geíza nunca havia aceitado um follow tão rápido\n• Média anterior de aceite: 2-3 dias\n• Recorde estabelecido: 5 MINUTOS\n• Contexto: Durante festa na garagem\n\n🎯 Nolan entrou direto para a história!');
+            });
+            
+            // Efeito especial na foto do casal
+            const couplePhoto = document.querySelector('.couple-photo');
+            if (couplePhoto) {
+                couplePhoto.addEventListener('click', function() {
+                    alert('📸 FOTO DO CASAL\n\nEsta é a primeira foto juntos após o início do romance!\n\n📍 Local: Festa de Natal da empresa\n🏠 Ambiente: Garagem da casa da diretora\n💫 Momento: Antes do icônico "Parabéns, Leone"\n✨ A foto agora está nítida e perfeita!');
+                });
+                
+                // Efeito de zoom suave ao passar o mouse
+                couplePhoto.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                });
+                
+                couplePhoto.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            }
+            
+            // Efeito de hover na seção "Parabéns, Leone"
+            const parabensSection = document.querySelector('.parabens-leone-section');
+            if (parabensSection) {
+                parabensSection.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) rotate(0.5deg)';
+                    this.style.boxShadow = '0 10px 30px rgba(255, 107, 0, 0.3)';
+                    this.style.transition = 'all 0.3s ease';
+                });
+                
+                parabensSection.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) rotate(0)';
+                    this.style.boxShadow = 'none';
+                });
+            }
+            
+            // Contador de mensagens (aumenta dinamicamente)
+            const messagesCount = document.querySelectorAll('.sidebar-section p')[10];
+            let messageCount = 50;
+            
+            function updateMessageCount() {
+                messageCount += Math.floor(Math.random() * 3);
+                const targetElement = document.querySelectorAll('.sidebar-section p')[10];
+                if (targetElement) {
+                    targetElement.innerHTML = `
+                        <strong>Mensagens diárias:</strong><br>
+                        <span style="color: var(--g1-red); font-weight: 700; font-size: 18px;">${messageCount}+</span><br>
+                        <span style="font-size: 12px; color: var(--text-light);">(Média desde 22/12)</span>
+                    `;
+                }
+            }
+            
+            // Atualiza a cada 30 segundos
+            setInterval(updateMessageCount, 30000);
+            
+            // Efeito de destaque na seção da garagem
+            const garageSection = document.querySelector('.garage-scene');
+            if (garageSection) {
+                garageSection.addEventListener('click', function() {
+                    alert('🏠 CENÁRIO DO ENCONTRO\n\n• Local: Casa da diretora\n• Área principal: Garagem decorada\n• Decoração: Temática natalina\n• Ambiente: Informal e descontraído\n• Sem formalidades corporativas\n✨ O local perfeito para um começo natural!');
+                });
+            }
+        });
+        
+        // Efeito de rolagem no header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.g1-header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+                header.style.padding = '10px 20px';
+                header.style.background = 'var(--g1-dark-red)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+                header.style.padding = '15px 20px';
+                header.style.background = 'var(--g1-red)';
+            }
+        });
+        
+        // Efeito de parallax suave na foto
+        window.addEventListener('scroll', function() {
+            const featuredImage = document.querySelector('.featured-image');
+            if (featuredImage) {
+                const scrolled = window.pageYOffset;
+                const rate = scrolled * -0.3;
+                featuredImage.style.transform = `translate3d(0px, ${rate}px, 0px)`;
+            }
+        });
+    </script>
+</body>
+</html>
